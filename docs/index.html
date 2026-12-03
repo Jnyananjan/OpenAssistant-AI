@@ -125,13 +125,35 @@ dd{margin:0;color:var(--muted);max-width:51ch}
 @media(prefers-reduced-motion:reduce){.sim-thread .enter{animation:none}}
 
 .demo button[aria-disabled=true]{opacity:.55;cursor:default}
+
+.feature-stories{border-top:1px solid var(--line);padding-block:clamp(3rem,7vw,6rem)}
+.stories-head{display:grid;grid-template-columns:1fr minmax(0,.67fr);align-items:end;gap:1rem 2rem;margin-bottom:clamp(1.75rem,4vw,3rem)}
+.stories-head h2{margin-bottom:0}
+.stories-head>p{color:var(--muted);max-width:36ch;margin:0 0 .2rem;justify-self:end}
+.story{--surface:#e9f0e4;--scene:#dae7d4;--scene-ink:#2b4c3b;--scene-muted:#627d68;--scene-under:#c5d5c0;--scene-paper:#fcfef9;--scene-accent:#c3e7aa;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);align-items:center;background:var(--surface);border:1px solid var(--scene-under);border-radius:.75rem;overflow:hidden}
+.story+.story{margin-top:1rem}
+.story-brief{--surface:#f3eee0;--scene:#ebe1c8;--scene-ink:#503b29;--scene-muted:#856f55;--scene-under:#d9cbb4;--scene-paper:#fdfaf0;--scene-accent:#eecc88}
+.story-board{--surface:#e9edf3;--scene:#dce5f0;--scene-ink:#2b435f;--scene-muted:#536b84;--scene-under:#c2cfde;--scene-paper:#fbfdff;--scene-accent:#c3daf0}
+.story-visual{min-width:0;padding:.45rem .25rem .45rem clamp(.6rem,2vw,2rem)}
+.story-copy{min-width:0;padding:clamp(1.2rem,4vw,3.25rem) clamp(1.3rem,5vw,4rem) clamp(1.35rem,4vw,3.25rem) clamp(1rem,2.7vw,2.1rem)}
+.story-brief .story-visual{grid-column:2;grid-row:1;padding-inline:0 clamp(.6rem,2vw,2rem)}
+.story-brief .story-copy{grid-column:1;grid-row:1;padding-inline:clamp(1.3rem,5vw,4rem) clamp(1rem,2.7vw,2.1rem)}
+.story-label{color:var(--scene-ink);font:650 .82rem/1.4 var(--mono);margin:0 0 .7rem}
+.story h3{color:var(--ink);font:400 clamp(2.2rem,4vw,3.65rem)/.99 var(--serif);letter-spacing:-.055em;margin:0 0 .8rem;max-width:16ch}
+.story-copy p:not(.story-label){color:var(--muted);max-width:43ch;margin-bottom:0}
+.story-copy a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:650;font-size:.91rem;margin-top:.25rem}
+.scene{width:100%;height:auto;display:block;font-family:system-ui,-apple-system,sans-serif}
+.scene-ground{fill:var(--scene)}.scene-paper{fill:var(--scene-paper);stroke:var(--scene-under)}.scene-shadow{fill:var(--scene-under)}.scene-accent{fill:var(--scene-accent)}.scene-ink{fill:var(--scene-ink)}.scene-ink-stroke{stroke:var(--scene-ink)}.scene-detail{stroke:var(--scene-muted);opacity:.53}
+.scene-kicker{fill:var(--scene-ink);font:650 10px var(--mono);letter-spacing:.085em}.scene-text{fill:var(--scene-ink);font-size:15px;font-weight:650}.scene-small{fill:var(--scene-ink);font-size:12px;font-weight:650}.scene-display{fill:var(--scene-ink);font:30px var(--serif);letter-spacing:-.045em}
+@media(max-width:760px){.stories-head,.story{grid-template-columns:1fr}.stories-head>p{justify-self:start}.story-brief .story-copy,.story-brief .story-visual{grid-column:auto;grid-row:auto}.story .story-visual{padding:.65rem .55rem 0;width:min(100%,34rem);justify-self:center}.story .story-copy{padding:.35rem 1.25rem 1.35rem}.story h3{max-width:19ch}}
+
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap masthead">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4 4L19 6"/></svg></span>OpenAssistant AI</a>
-  <nav aria-label="Main navigation"><a href="#features">Features</a><a href="https://github.com/Jnyananjan/OpenAssistant-AI">GitHub</a></nav>
+  <nav aria-label="Main navigation"><a href="#overview">Features</a><a href="https://github.com/Jnyananjan/OpenAssistant-AI">GitHub</a></nav>
 </header>
 <main class="wrap" id="main" tabindex="-1">
   <section class="hero" aria-labelledby="headline">
@@ -178,13 +200,79 @@ dd{margin:0;color:var(--muted);max-width:51ch}
       <p class="a11y" id="demo-status" role="status" aria-atomic="true"></p>
     </div>
   </section>
-  <section class="capabilities" id="overview" aria-labelledby="overview-title">
-    <div><p class="label">Overview</p><h2 id="overview-title">From message to follow-up.</h2></div>
-    <dl class="rows">
-      <div class="row"><dt>Schedule a whole list at once</dt><dd>Send one deadline or several in a single message. Each becomes its own task, scheduled in your local time.</dd></div>
-      <div class="row"><dt>Decide what happens next</dt><dd>Mark a task done, snooze it for an hour, or reschedule it from Telegram. Pending reminders can follow up again at configurable intervals.</dd></div>
-      <div class="row"><dt>Get a morning briefing</dt><dd>See what’s on your schedule alongside a digest of the topics you’ve chosen to follow.</dd></div>
-    </dl>
+  <section class="feature-stories" id="overview" aria-labelledby="overview-title">
+    <header class="stories-head">
+      <div><p class="label">What it does</p><h2 id="overview-title">From message to follow-up.</h2></div>
+      <p>Send a task in Telegram, see what’s due in the morning, or manage it all from the dashboard.</p>
+    </header>
+    <article class="story story-follow">
+      <div class="story-visual"><svg class="scene" viewBox="0 0 540 360" width="540" height="360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect class="scene-ground" x="30" y="38" width="462" height="286" rx="20"/>
+<path class="scene-detail" d="M48 252h424m-399-181v234m362-234v234m-387-73h424M48 90h424" fill="none" stroke-dasharray="3 8"/>
+<circle class="scene-detail" cx="139" cy="128" r="62" fill="none"/>
+<circle class="scene-detail" cx="139" cy="128" r="77" fill="none"/>
+<path class="scene-ink-stroke" d="M139 96v32h23" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+<circle class="scene-ink" cx="139" cy="128" r="3"/>
+<rect class="scene-shadow" x="244" y="70" width="222" height="60" rx="8"/>
+<rect class="scene-paper" x="238" y="63" width="222" height="60" rx="8"/>
+<text class="scene-kicker" x="256" y="86">10:00 AM · REMINDER</text><text class="scene-text" x="256" y="106">Send the design.</text>
+<path class="scene-ink-stroke" d="M276 129v17" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect class="scene-shadow" x="205" y="150" width="277" height="80" rx="9"/>
+<rect class="scene-paper" x="198" y="143" width="277" height="80" rx="9"/>
+<rect class="scene-ink" x="215" y="160" width="34" height="34" rx="17"/>
+<path d="m223 174 17-6-4 16-5-4-3 2 1-5 8-6-10 5Z" fill="#fff"/>
+<text class="scene-kicker" x="261" y="170">10:10 AM · FOLLOW-UP</text><text class="scene-text" x="261" y="191">Did you send the design?</text>
+<rect class="scene-accent" x="201" y="239" width="72" height="32" rx="5"/><text class="scene-small" x="237" y="259" text-anchor="middle">Done</text>
+<rect class="scene-paper" x="281" y="239" width="91" height="32" rx="5"/><text class="scene-small" x="326" y="259" text-anchor="middle">Snooze 1h</text>
+<rect class="scene-paper" x="380" y="239" width="94" height="32" rx="5"/><text class="scene-small" x="427" y="259" text-anchor="middle">Reschedule</text>
+<text class="scene-kicker" x="76" y="287">STILL ON YOUR LIST</text><path class="scene-detail" d="M76 298h81"/>
+</svg></div>
+      <div class="story-copy"><p class="story-label">Telegram reminders</p><h3>A reminder that checks back.</h3><p>When a task is still pending, OpenAssistant AI follows up in Telegram. Mark it done, snooze for an hour, or choose a different time right in the chat.</p><a href="#demo">Try it in the chat demo</a></div>
+    </article>
+    <article class="story story-brief">
+      <div class="story-visual"><svg class="scene" viewBox="0 0 540 360" width="540" height="360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect class="scene-ground" x="36" y="37" width="461" height="285" rx="20"/>
+<circle class="scene-detail" cx="395" cy="134" r="58" fill="none"/>
+<circle class="scene-detail" cx="395" cy="134" r="74" fill="none"/>
+<circle class="scene-accent" cx="395" cy="134" r="39"/>
+<path class="scene-ink-stroke" d="M395 103v12m0 38v12m-31-31h12m38 0h12m-53-22 8 8m28 28 8 8m0-44-8 8m-28 28-8 8" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+<circle class="scene-ink-stroke" cx="395" cy="134" r="13" fill="none" stroke-width="1.7"/>
+<path class="scene-detail" d="M52 273h424m-424 16h424M90 54v249m355-249v249" fill="none" stroke-dasharray="3 8"/>
+<rect class="scene-shadow" x="76" y="64" width="277" height="232" rx="10"/>
+<rect class="scene-paper" x="68" y="56" width="277" height="232" rx="10"/>
+<text class="scene-kicker" x="87" y="82">08:00 AM · DAILY BRIEFING</text>
+<text class="scene-display" x="86" y="118">Good morning.</text>
+<path class="scene-detail" d="M87 134h239m-239 72h239" fill="none"/>
+<text class="scene-kicker" x="87" y="157">YOUR SCHEDULE</text>
+<text class="scene-small" x="87" y="184">11:00</text><text class="scene-text" x="137" y="184">Review the PCB</text>
+<text class="scene-kicker" x="87" y="227">YOUR TOPICS</text>
+<rect class="scene-accent" x="87" y="240" width="53" height="28" rx="5"/><text class="scene-small" x="113" y="258" text-anchor="middle">AI</text>
+<rect class="scene-paper" x="147" y="240" width="85" height="28" rx="5"/><text class="scene-small" x="189" y="258" text-anchor="middle">Robotics</text>
+<path class="scene-detail" d="M370 274h80m-80 12h62" fill="none"/>
+</svg></div>
+      <div class="story-copy"><p class="story-label">Morning briefing</p><h3>Know what’s ahead.</h3><p>See what’s on your schedule alongside a short news digest on the topics you follow. Set those topics from Telegram with <code>/topics</code>.</p></div>
+    </article>
+    <article class="story story-board">
+      <div class="story-visual"><svg class="scene" viewBox="0 0 540 360" width="540" height="360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect class="scene-ground" x="31" y="39" width="459" height="285" rx="20"/>
+<path class="scene-detail" d="M48 76h424m-424 208h424M84 56v249M439 56v249" fill="none" stroke-dasharray="3 8"/>
+<rect class="scene-shadow" x="71" y="76" width="386" height="226" rx="12"/>
+<rect class="scene-paper" x="63" y="68" width="386" height="226" rx="12"/>
+<path class="scene-detail" d="M63 107h386m-288 0v187" fill="none"/>
+<circle class="scene-ink" cx="80" cy="88" r="3"/><circle class="scene-accent" cx="92" cy="88" r="3"/><circle class="scene-shadow" cx="104" cy="88" r="3"/>
+<text class="scene-kicker" x="125" y="92">OPENASSISTANT AI</text>
+<rect class="scene-accent" x="76" y="123" width="71" height="26" rx="4"/><text class="scene-small" x="88" y="140">Tasks</text>
+<text class="scene-small" x="88" y="172">Health</text>
+<text class="scene-display" x="177" y="146">Pending tasks</text>
+<path class="scene-detail" d="M178 160h246m-246 48h246m-246 48h246" fill="none"/>
+<text class="scene-text" x="179" y="188">Review PCB</text><text class="scene-kicker" x="409" y="188" text-anchor="end">11:00 AM</text>
+<text class="scene-text" x="179" y="235">Email build notes</text><text class="scene-kicker" x="409" y="235" text-anchor="end">4:00 PM</text>
+<rect class="scene-ink" x="336" y="258" width="135" height="35" rx="6"/>
+<path d="m350 274 4 4 7-8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="279" fill="#fff" font-size="12" font-weight="650">Task acknowledged</text>
+</svg></div>
+      <div class="story-copy"><p class="story-label">Operations dashboard</p><h3>See every pending task.</h3><p>Open the dashboard to check system health and manage pending reminders in one place. Pause, snooze, or acknowledge a task without digging through chat history.</p></div>
+    </article>
   </section>
 
   <section class="feature-band" id="features" aria-labelledby="features-title">
@@ -192,7 +280,7 @@ dd{margin:0;color:var(--muted);max-width:51ch}
     <div class="feature-grid">
       <article><h3>Context that carries over</h3><p>Keep useful preferences and project details across conversations. Review what’s stored with <code>/memory</code>.</p></article>
       <article><h3>Switch AI providers</h3><p>Use <code>/providers</code> to switch between configured models. Supported providers include Gemini, Groq, OpenAI, Anthropic, and OpenRouter.</p></article>
-      <article><h3>A dashboard for the things you run</h3><p>Inspect pending reminders and system health. Pause, snooze, or acknowledge tasks without digging through chat history.</p></article>
+      <article><h3>Plan a day in one message</h3><p>Send several deadlines at once. OpenAssistant AI schedules them separately in your local time, and you can review them with <code>/today</code>.</p></article>
     </div>
   </section>
   <section class="setup" id="setup" aria-labelledby="setup-title">
