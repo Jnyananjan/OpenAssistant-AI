@@ -62,13 +62,76 @@ dd{margin:0;color:var(--muted);max-width:51ch}
 @media(max-width:420px){.wrap{width:calc(100% - 2rem)}.masthead{min-height:4rem;gap:.65rem}.brand{font-size:.9rem;gap:.45rem}nav{gap:.75rem;font-size:.82rem}.thread{padding:.9rem}h1{font-size:clamp(2.6rem,14vw,4.5rem)}}
 @media(max-width:335px){.masthead{flex-wrap:wrap;padding-block:.75rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Telegram demo */
+:root{--tg-blue:#176795;--tg-paper:#e8f1f5;--tg-out:#d7edfc;--tg-edge:#aabfc9}
+.demo{min-width:0;scroll-margin-top:1rem}
+.demo-nav,.demo-foot,.tg-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.demo-nav{justify-content:space-between;margin-bottom:.55rem}
+.demo-nav .label{font-size:.78rem}
+.scenarios,.demo-tools{display:flex;flex-wrap:wrap;gap:.25rem}
+.demo button{font:inherit;cursor:pointer}
+.scenarios button,.demo-tools button{font-size:.8rem;color:var(--ink);border:1px solid transparent;background:none;padding:.35rem .5rem;min-height:2.2rem;border-radius:.25rem}
+.scenarios button[aria-pressed=true]{border-color:var(--line);background:#e9eee4;font-weight:650}
+.scenarios button:hover,.demo-tools button:hover:not(:disabled){background:#e9eee4}
+.demo-tools button:disabled{visibility:hidden}
+.demo button:focus-visible,.details summary:focus-visible{outline:2px solid #276649;outline-offset:2px}
+.chat.room{border-color:var(--tg-edge);border-radius:.7rem;background:var(--tg-paper);box-shadow:0 .7rem 0 -.35rem #e4eae4}
+.tg-bar{padding:.65rem .85rem;background:#fcfeff;border-bottom:1px solid #c9d8df;flex-wrap:nowrap}
+.tg-avatar{width:2.35rem;height:2.35rem;flex:none;display:grid;place-items:center;border-radius:50%;color:white;background:var(--tg-blue)}
+.tg-identity{display:grid;gap:.05rem;flex:1;min-width:0;line-height:1.2}
+.tg-identity strong{font-size:.93rem}
+.tg-identity small,.sim-tag{font-size:.73rem;color:#4e6876}
+.sim-tag{border:1px solid #d1dce0;padding:.22rem .42rem;border-radius:.2rem}
+.thread.sim-thread{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;overflow:auto;overscroll-behavior:contain;height:20rem;padding:.85rem;scrollbar-gutter:stable;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='93' height='83' viewBox='0 0 93 83'%3E%3Cg fill='none' stroke='%2382a4b5' stroke-width='1' opacity='.22'%3E%3Cpath d='m14 27 17-7-5 15-5-6-7-2Zm7 2 10-9M63 56v10m-5-5h10M68 18l3 3-3 3-3-3Z'/%3E%3Ccircle cx='25' cy='65' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+.sim-thread .bubble{flex:none;max-width:91%;font-size:.9rem;padding:.55rem .68rem;box-shadow:0 1px 1px #263e4e25}
+.sim-thread .bubble.me{align-self:flex-end;background:var(--tg-out)}
+.sim-thread .day{align-self:center;background:#d9e8ee;color:#3d5563;border-radius:1rem;padding:.18rem .5rem;flex:none;font-size:.71rem}
+.sim-thread .enter{animation:arrive .23s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(.35rem)}to{opacity:1;transform:translateY(0)}}
+.receipt{display:inline-block;color:#466276;font:500 .66rem/1.2 var(--mono);white-space:nowrap;margin-left:.45rem}
+.quick{padding:.58rem .7rem;border-top:1px solid #c9d8df;background:#edf5f9;display:flex;gap:.35rem;flex-wrap:wrap}
+.quick:not([hidden]){display:flex}.quick[hidden]{display:none}
+.quick button{font-size:.81rem;line-height:1.2;padding:.45rem .56rem;min-height:2.2rem;color:#1c546e;border:1px solid #acc8d7;background:#fafdff;border-radius:.3rem}
+.quick button:hover:not(:disabled){background:#d7edfc}
+.quick button:disabled{opacity:.63;cursor:default}
+.demo-foot{justify-content:space-between;margin-top:.42rem}
+.demo-foot p{margin:0;font:500 .76rem/1.5 var(--mono);color:var(--muted)}
+.js-only[hidden]{display:none}
+.a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.jump{color:inherit}.jump:visited{color:inherit}
+.feature-band,.details{padding-block:clamp(2.8rem,6vw,5.75rem);border-top:1px solid var(--line)}
+.feature-band header{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:1rem 3rem;margin-bottom:2rem}
+.feature-band header h2{margin-bottom:0}
+.feature-band header>p{color:var(--muted);margin:0;max-width:38ch}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.feature-grid article{padding:1.25rem clamp(.65rem,2.2vw,1.7rem);border-inline-end:1px solid var(--line)}
+.feature-grid article:first-child{padding-inline-start:0}
+.feature-grid article:last-child{border:0}
+.feature-grid h3,.steps h3{font-size:1.08rem;margin:0 0 .38rem}
+.feature-grid p,.steps p{color:var(--muted);margin:0;max-width:38ch}
+.steps{list-style:none;padding:0;margin:1.15rem 0 1.4rem;display:grid;gap:.7rem}
+.steps li{border-top:1px solid #89af7a;padding-top:.65rem}
+.steps h3{margin-bottom:.12rem}
+.setup{align-items:start}
+.details{margin-top:clamp(2.8rem,6vw,5.75rem);padding-bottom:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(1rem,7vw,7rem)}
+.details h2{margin-bottom:0}
+.details details{border-bottom:1px solid var(--line)}
+.details details:first-child{border-top:1px solid var(--line)}
+.details summary{font-weight:650;cursor:pointer;padding:.85rem 0}
+.details details p{color:var(--muted);margin:0 0 .9rem}
+@media(max-width:760px){.feature-band header,.details{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.feature-grid article,.feature-grid article:first-child{padding:1rem 0;border-inline-end:0;border-bottom:1px solid var(--line)}.thread.sim-thread{height:18rem}.hero{gap:2.1rem}}
+@media(max-width:400px){.demo-tools button,.scenarios button{padding-inline:.4rem}.thread.sim-thread{padding:.7rem}.sim-thread .bubble{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.sim-thread .enter{animation:none}}
+
+.demo button[aria-disabled=true]{opacity:.55;cursor:default}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap masthead">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4 4L19 6"/></svg></span>OpenAssistant AI</a>
-  <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="https://github.com/Jnyananjan/OpenAssistant-AI">GitHub</a></nav>
+  <nav aria-label="Main navigation"><a href="#features">Features</a><a href="https://github.com/Jnyananjan/OpenAssistant-AI">GitHub</a></nav>
 </header>
 <main class="wrap" id="main" tabindex="-1">
   <section class="hero" aria-labelledby="headline">
@@ -76,23 +139,44 @@ dd{margin:0;color:var(--muted);max-width:51ch}
       <p class="label">Open-source Telegram assistant</p>
       <h1 id="headline">A reminder that follows up.</h1>
       <p class="lede">Tell OpenAssistant AI what you need to do in plain language. It schedules the reminder and follows up in Telegram if the task is still pending.</p>
-      <div class="actions"><a class="button" href="https://github.com/Jnyananjan/OpenAssistant-AI#quickstart">Set up your bot</a><a href="#overview">See what it does</a></div>
+      <div class="actions"><a class="button" href="#demo">Try the demo</a><a href="#setup">Set up your bot</a></div>
     </div>
-    <figure>
-      <div class="chat">
-        <div class="chat-head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.6-3.9A8 8 0 1 1 20 11.5Z"/></svg>OpenAssistant AI</div>
-        <div class="thread">
-          <p class="bubble me"><strong>You:</strong> Remind me to send the revised design tomorrow at 10.</p>
-          <p class="bubble">Got it. I’ll remind you tomorrow at 10:00 AM.</p>
-          <p class="day">The next morning · 10:00 AM</p>
-          <p class="bubble"><strong>Reminder:</strong> Send the revised design.</p>
-          <p class="day">10:10 AM · still pending</p>
-          <p class="bubble"><strong>Follow-up:</strong> Still pending: send the revised design.</p>
-          <div class="chat-actions" aria-label="Example response options"><span>Done</span><span>Snooze 1h</span><span>Reschedule</span></div>
+
+    <div class="demo" id="demo" aria-label="Interactive Telegram demo">
+      <div class="demo-nav">
+        <p class="label">Try it in Telegram, simulated</p>
+        <div class="scenarios js-only" hidden role="group" aria-label="Choose a demo">
+          <button type="button" data-demo="reminder" aria-pressed="true">Follow-up</button>
+          <button type="button" data-demo="planning" aria-pressed="false">Plan a day</button>
         </div>
       </div>
-      <figcaption>Example Telegram conversation</figcaption>
-    </figure>
+      <div class="chat room">
+        <div class="tg-bar">
+          <span class="tg-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 18-7-4 18-6-5-4 3 1-6 9-7-10 6z"/></svg></span>
+          <div class="tg-identity"><strong>OpenAssistant AI</strong><small>bot · Telegram</small></div>
+          <span class="sim-tag">Demo</span>
+        </div>
+        <div class="thread sim-thread" id="transcript" role="region" aria-label="Conversation transcript" tabindex="0">
+          <p class="bubble me"><strong>You:</strong> Remind me to send the design tomorrow at 10 AM.</p>
+          <p class="bubble"><strong>Bot:</strong> Scheduled for 10:00 AM tomorrow.</p>
+          <p class="day">Tomorrow · 10:00 AM</p>
+          <p class="bubble"><strong>Bot:</strong> Time to send the design.</p>
+          <p class="day">10:10 AM · Still pending</p>
+          <p class="bubble"><strong>Bot:</strong> Checking in: did you send the design?</p>
+        </div>
+        <div class="quick js-only" id="quick-actions" hidden role="group" aria-label="Reply to this reminder">
+          <button type="button" data-reply="done">Done</button><button type="button" data-reply="snooze">Snooze 1h</button><button type="button" data-reply="reschedule">Reschedule to 2 PM</button>
+        </div>
+      </div>
+      <div class="demo-foot">
+        <p>No Telegram account needed.</p>
+        <div class="demo-tools js-only" hidden>
+          <button type="button" id="show-all">Show all</button>
+          <button type="button" id="replay">Replay</button>
+        </div>
+      </div>
+      <p class="a11y" id="demo-status" role="status" aria-atomic="true"></p>
+    </div>
   </section>
   <section class="capabilities" id="overview" aria-labelledby="overview-title">
     <div><p class="label">Overview</p><h2 id="overview-title">From message to follow-up.</h2></div>
@@ -102,11 +186,140 @@ dd{margin:0;color:var(--muted);max-width:51ch}
       <div class="row"><dt>Get a morning briefing</dt><dd>See what’s on your schedule alongside a digest of the topics you’ve chosen to follow.</dd></div>
     </dl>
   </section>
-  <section class="setup" aria-labelledby="setup-title">
-    <div><p class="label">Getting started</p><h2 id="setup-title">Run your own assistant.</h2></div>
-    <div><p>Bring a Telegram bot, a Supabase project, and an API key from a supported AI provider. Use the setup dashboard to configure and deploy your instance.</p><a class="button" href="https://github.com/Jnyananjan/OpenAssistant-AI#quickstart">Read the setup guide</a></div>
+
+  <section class="feature-band" id="features" aria-labelledby="features-title">
+    <header><div><p class="label">Beyond reminders</p><h2 id="features-title">A little more than a bot.</h2></div><p>Use Telegram for the everyday stuff. Open the dashboard when you want to see what’s scheduled or change how it all runs.</p></header>
+    <div class="feature-grid">
+      <article><h3>Context that carries over</h3><p>Keep useful preferences and project details across conversations. Review what’s stored with <code>/memory</code>.</p></article>
+      <article><h3>Switch AI providers</h3><p>Use <code>/providers</code> to switch between configured models. Supported providers include Gemini, Groq, OpenAI, Anthropic, and OpenRouter.</p></article>
+      <article><h3>A dashboard for the things you run</h3><p>Inspect pending reminders and system health. Pause, snooze, or acknowledge tasks without digging through chat history.</p></article>
+    </div>
+  </section>
+  <section class="setup" id="setup" aria-labelledby="setup-title">
+    <div><p class="label">Self-hosted setup</p><h2 id="setup-title">Run it on your terms.</h2></div>
+    <div><ol class="steps">
+      <li><h3>01 · Create a Telegram bot</h3><p>Use BotFather to get a token for your own bot.</p></li>
+      <li><h3>02 · Bring Supabase and an AI provider</h3><p>Create a Supabase project and get an API key from a supported provider.</p></li>
+      <li><h3>03 · Launch the setup dashboard</h3><p>Follow the quickstart to connect your accounts and deploy your instance.</p></li>
+    </ol><a class="button" href="https://github.com/Jnyananjan/OpenAssistant-AI#quickstart">Read the setup guide</a></div>
+  </section>
+  <section class="details" aria-labelledby="details-title">
+    <div><p class="label">FAQ</p><h2 id="details-title">Good to know.</h2></div>
+    <div>
+      <details><summary>Can I try this without setting up a bot?</summary><p>Yes. The chat on this page is a browser simulation. It doesn’t send anything to Telegram or schedule real reminders.</p></details>
+      <details><summary>Where do my reminders live?</summary><p>In the Supabase PostgreSQL database you configure. Telegram is the chat interface, and the scheduler uses your Supabase project to decide when to send the next reminder.</p></details>
+      <details><summary>Can I read the source or contribute?</summary><p>Yes. OpenAssistant AI is released under Apache 2.0. Start with the <a href="https://github.com/Jnyananjan/OpenAssistant-AI/blob/main/CONTRIBUTING.md">contributing guide</a>.</p></details>
+    </div>
   </section>
 </main>
 <footer class="wrap footer"><span>OpenAssistant AI · Apache 2.0</span><a href="https://github.com/Jnyananjan/OpenAssistant-AI/blob/main/CONTRIBUTING.md">Contribute on GitHub</a></footer>
+
+<script>
+(() => {
+  const demo = document.querySelector('#demo');
+  const transcript = demo.querySelector('#transcript');
+  const status = demo.querySelector('#demo-status');
+  const replies = demo.querySelector('#quick-actions');
+  const skip = demo.querySelector('#show-all');
+  const scenarios = [...demo.querySelectorAll('[data-demo]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const scripts = {
+    reminder: [
+      ['me','Remind me to send the design tomorrow at 10 AM.','Now'],
+      ['bot','Scheduled for 10:00 AM tomorrow.',''],
+      ['day','Tomorrow · 10:00 AM'],
+      ['bot','Time to send the design.','10:00 AM'],
+      ['day','10:10 AM · Still pending'],
+      ['bot','Checking in: did you send the design?','10:10 AM']
+    ],
+    planning: [
+      ['me','Tomorrow: review the PCB at 11 AM and email the build notes at 4 PM.','Now'],
+      ['bot','Two tasks scheduled for tomorrow: review the PCB at 11 AM and email the build notes at 4 PM.',''],
+      ['day','The next morning'],
+      ['me','/today',''],
+      ['bot','Today: 11:00 AM · Review the PCB. 4:00 PM · Email the build notes.','']
+    ]
+  };
+  const answers = {
+    done: ['Done','Marked “Send the design” complete. No more follow-ups.'],
+    snooze: ['Snooze 1h','Snoozed. I’ll remind you again at 11:10 AM.'],
+    reschedule: ['Reschedule to 2 PM','Rescheduled “Send the design” to 2:00 PM today.']
+  };
+  let current = 'reminder', step = 0, timer = 0, active = false, replied = false;
+  const append = ([kind, text, time], animate) => {
+    const p = document.createElement('p');
+    p.className = (kind === 'day' ? 'day' : 'bubble' + (kind === 'me' ? ' me' : '')) + (animate ? ' enter' : '');
+    if (kind !== 'day') {
+      const who = document.createElement('span');
+      who.className = 'a11y';
+      who.textContent = kind === 'me' ? 'You: ' : 'OpenAssistant AI: ';
+      p.append(who);
+    }
+    p.append(text);
+    if (time) {
+      const clock = document.createElement('span');
+      clock.className = 'receipt';
+      clock.textContent = time;
+      p.append(' ',clock);
+    }
+    transcript.append(p);
+  };
+  const bottom = () => { transcript.scrollTop = transcript.scrollHeight; };
+  const finish = () => {
+    active = false;
+    replies.hidden = current !== 'reminder';
+    skip.setAttribute('aria-disabled','true');
+    status.textContent = current === 'reminder'
+      ? 'Follow-up ready. Try Done, Snooze, or Reschedule below the chat.'
+      : 'Planning demo complete. The bot listed both scheduled tasks.';
+  };
+  const showAll = () => {
+    if (!active) return;
+    clearTimeout(timer);
+    while (step < scripts[current].length) append(scripts[current][step++],false);
+    bottom();
+    finish();
+  };
+  const run = (name) => {
+    clearTimeout(timer);
+    current = name;
+    step = 0;
+    active = true;
+    replied = false;
+    status.textContent = '';
+    replies.hidden = true;
+    for (const button of replies.querySelectorAll('button')) button.removeAttribute('aria-disabled');
+    for (const option of scenarios) option.setAttribute('aria-pressed',String(option.dataset.demo === name));
+    skip.removeAttribute('aria-disabled');
+    transcript.replaceChildren();
+    if (reduced.matches) return showAll();
+    const tick = () => {
+      const nearBottom = transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight < 32;
+      append(scripts[current][step++],true);
+      if (nearBottom) bottom();
+      if (step === scripts[current].length) return finish();
+      timer = setTimeout(tick, name === 'reminder' ? [780,950,550,900,620][step-1] : [800,1050,550,760][step-1]);
+    };
+    tick();
+  };
+  for (const option of scenarios) option.addEventListener('click', () => run(option.dataset.demo));
+  demo.querySelector('#replay').addEventListener('click', () => run(current));
+  skip.addEventListener('click',showAll);
+  replies.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-reply]');
+    if (!button || active || replied || current !== 'reminder') return;
+    replied = true;
+    const [sent,confirmation] = answers[button.dataset.reply];
+    for (const action of replies.querySelectorAll('button')) action.setAttribute('aria-disabled','true');
+    append(['me',sent,'10:10 AM'],!reduced.matches);
+    append(['bot',confirmation,'10:10 AM'],!reduced.matches);
+    bottom();
+    status.textContent = confirmation;
+  });
+  reduced.addEventListener('change',event => { if(event.matches) showAll(); });
+  for (const element of demo.querySelectorAll('.js-only:not(.quick)')) element.hidden = false;
+  run(current);
+})();
+</script>
 </body>
 </html>
